@@ -1,0 +1,109 @@
+<h2>Appointment Recurrence</h2>
+
+<form [formGroup]="form" class="container">
+
+  <!-- Appointment Time -->
+  <fieldset>
+    <legend>Appointment Time</legend>
+
+    <label>Start:</label>
+    <input type="time" formControlName="startTime">
+
+    <label>End:</label>
+    <input type="time" formControlName="endTime">
+
+    <label>Duration:</label>
+    <select formControlName="duration">
+      <option value="15">15 minutes</option>
+      <option value="30">30 minutes</option>
+      <option value="60">1 hour</option>
+    </select>
+  </fieldset>
+
+  <!-- Recurrence Pattern -->
+  <fieldset>
+    <legend>Recurrence Pattern</legend>
+
+    <!-- Type -->
+    <label>
+      <input type="radio" value="daily" formControlName="type"> Daily
+    </label>
+
+    <label>
+      <input type="radio" value="weekly" formControlName="type"> Weekly
+    </label>
+
+    <label>
+      <input type="radio" value="monthly" formControlName="type"> Monthly
+    </label>
+
+    <!-- DAILY OPTIONS -->
+    <div *ngIf="form.value.type === 'daily'" class="sub-section">
+      
+      <label>
+        <input type="radio" value="everyDay" formControlName="dailyOption">
+        Every 
+        <input type="number" formControlName="interval" min="1" style="width:50px">
+        day(s)
+      </label>
+
+      <label>
+        <input type="radio" value="weekday" formControlName="dailyOption">
+        Every weekday
+      </label>
+
+    </div>
+
+    <!-- WEEKLY OPTIONS -->
+    <div *ngIf="form.value.type === 'weekly'" class="sub-section">
+      <label>Repeat on:</label>
+
+      <div class="weekdays">
+        <label *ngFor="let d of days; let i = index">
+          <input type="checkbox" (change)="toggleDay(i, $event)">
+          {{d}}
+        </label>
+      </div>
+    </div>
+
+  </fieldset>
+
+  <!-- Date Range -->
+  <fieldset>
+    <legend>Range of Recurrence</legend>
+
+    <label>Start:</label>
+    <input type="date" formControlName="startDate">
+
+    <label>
+      <input type="radio" value="noEnd" formControlName="endType">
+      No end date
+    </label>
+
+    <label>
+      <input type="radio" value="endBy" formControlName="endType">
+      End by:
+    </label>
+
+    <input type="date" formControlName="endDate">
+  </fieldset>
+
+  <!-- Buttons -->
+  <div class="buttons">
+    <button type="button" (click)="generate()">OK</button>
+    <button type="button" (click)="cancel()">Cancel</button>
+    <button type="button" (click)="remove()">Remove Recurrence</button>
+  </div>
+
+</form>
+
+<hr>
+
+<!-- Timeslots -->
+<div>
+  <h3>Timeslots</h3>
+ 
+  <div *ngFor="let slot of slots">
+  {{ slot.start }} - {{ slot.end }}
+</div>
+</div>
